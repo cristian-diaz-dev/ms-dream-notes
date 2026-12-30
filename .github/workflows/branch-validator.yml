@@ -16,8 +16,7 @@ jobs:
         run: |
           case "$DESTINO:$ORIGEN" in
             main:release/*|main:hotfix/*) ;;
-            development:feature/*|development:fix/*) ;;
-            development:release/*|development:hotfix/*) ;;
+            development:feature/*|development:fix/*|development:backport/*) ;;
             *)
               echo "No se permite mergear '$ORIGEN' en '$DESTINO'"
               echo "Ramas permitidas: main[release, hotfix], development[feature, fix]"

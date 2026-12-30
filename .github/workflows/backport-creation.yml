@@ -1,0 +1,36 @@
+name: Backport a development
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+
+jobs:
+  backport:
+    if: >
+      github.event.pull_request.merged == true &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      (startsWith(github.head_ref, 'release/') ||
+       startsWith(github.head_ref, 'hotfix/'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Crear rama y PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.event.pull_request.merge_commit_sha }}
+          ORIGEN: ${{ github.head_ref }}
+          NUMERO: ${{ github.event.pull_request.number }}
+        run: |
+          RAMA="backport/${ORIGEN//\//-}-pr$NUMERO"
+
+          gh api "repos/$REPO/git/refs" \
+            -f ref="refs/heads/$RAMA" -f sha="$SHA"
+
+          gh pr create --repo "$REPO" \
+            --base development --head "$RAMA" \
+            --title "Backport de $ORIGEN a development" \
+            --body "Trae a development los cambios del PR #$NUMERO."
