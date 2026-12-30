@@ -31,7 +31,7 @@ jobs:
           gh api "repos/$REPO/git/refs" \
             -f ref="refs/heads/$RAMA" -f sha="$SHA"
 
-          gh pr create --repo "$REPO" \
+          GH_TOKEN="$PR_TOKEN" gh pr create --repo "$REPO" \
             --base development --head "$RAMA" \
             --title "Backport de $ORIGEN a development" \
             --body "Trae a development los cambios del PR #$NUMERO."
