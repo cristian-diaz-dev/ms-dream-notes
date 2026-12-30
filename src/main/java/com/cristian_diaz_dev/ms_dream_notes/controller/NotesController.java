@@ -1,8 +1,8 @@
-package com.cristian_diaz_dev.dream_notes.controller;
+package com.cristian_diaz_dev.ms_dream_notes.controller;
 
-import com.cristian_diaz_dev.dream_notes.controller.base.NotesControllerBase;
-import com.cristian_diaz_dev.dream_notes.model.dto.notes.SaveNoteRequestDTO;
-import com.cristian_diaz_dev.dream_notes.model.dto.notes.SaveNoteResponseDTO;
+import com.cristian_diaz_dev.ms_dream_notes.controller.base.NotesControllerBase;
+import com.cristian_diaz_dev.ms_dream_notes.model.dto.notes.SaveNoteRequestDTO;
+import com.cristian_diaz_dev.ms_dream_notes.model.dto.notes.SaveNoteResponseDTO;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;

@@ -1,4 +1,4 @@
-package com.cristian_diaz_dev.dream_notes;
+package com.cristian_diaz_dev.ms_dream_notes;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

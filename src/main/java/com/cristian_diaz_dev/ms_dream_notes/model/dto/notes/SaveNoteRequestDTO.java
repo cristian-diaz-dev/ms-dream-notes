@@ -1,4 +1,4 @@
-package com.cristian_diaz_dev.dream_notes.model.dto.notes;
+package com.cristian_diaz_dev.ms_dream_notes.model.dto.notes;
 
 import lombok.Builder;
 import lombok.Getter;

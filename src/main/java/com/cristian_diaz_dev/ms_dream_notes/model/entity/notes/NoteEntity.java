@@ -1,4 +1,4 @@
-package com.cristian_diaz_dev.dream_notes.model.entity.notes;
+package com.cristian_diaz_dev.ms_dream_notes.model.entity.notes;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
