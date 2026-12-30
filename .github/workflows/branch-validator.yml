@@ -1,0 +1,26 @@
+name: Validar rama de origen
+
+on:
+  pull_request:
+    branches: [main, development]
+    types: [opened, synchronize, reopened, edited]
+
+jobs:
+  validar-rama:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Comprobación de ramas de origen y destino
+        env:
+          ORIGEN: ${{ github.head_ref }}
+          DESTINO: ${{ github.base_ref }}
+        run: |
+          case "$DESTINO:$ORIGEN" in
+            main:release/*|main:hotfix/*) ;;
+            development:feature/*|development:fix/*) ;;
+            development:release/*|development:hotfix/*) ;;
+            *)
+              echo "No se permite mergear '$ORIGEN' en '$DESTINO'"
+              echo "Ramas permitidas: main[release, hotfix], development[feature, fix]"
+              exit 1
+              ;;
+          esac
