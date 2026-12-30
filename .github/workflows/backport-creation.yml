@@ -25,7 +25,7 @@ jobs:
           ORIGEN: ${{ github.head_ref }}
           NUMERO: ${{ github.event.pull_request.number }}
         run: |
-          RAMA="backport/${ORIGEN//\//-}-pr"
+          RAMA="backport/${ORIGEN//\//-}"
 
           gh api "repos/$REPO/git/refs" \
             -f ref="refs/heads/$RAMA" -f sha="$SHA"
