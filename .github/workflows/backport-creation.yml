@@ -19,7 +19,8 @@ jobs:
     steps:
       - name: Backport main -> development
         env:
-          GH_TOKEN: ${{ secrets.BACKPORT_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          PR_TOKEN: ${{ secrets.BACKPORT_TOKEN }}
           REPO: ${{ github.repository }}
           SHA: ${{ github.event.pull_request.merge_commit_sha }}
           ORIGEN: ${{ github.head_ref }}
